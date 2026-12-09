@@ -25,6 +25,18 @@ VALUES
     ('ORD3', 'S04', 4500000);
 
 
+Tugas:
+Tulis satu query MERGE dengan aturan:
+
+Kelompokkan dan jumlahkan nilai_order per sales_id dari log_penjualan di dalam klausa USING terlebih dahulu agar tidak terjadi error duplikasi baris saat pencocokan.
+
+Jika sales_id sudah ada di rekap_sales, tambahkan omzet barunya ke total_omzet. Jika akumulasi total_omzet mencapai minimal 10000000, ubah level_bonus menjadi 'Platinum' (jika belum, pertahankan level_bonus lamanya).
+
+Jika sales_id belum ada di rekap_sales, masukkan data baru dengan level_bonus 'Platinum' jika omzetnya minimal 10000000, atau 'Reguler' jika di bawah angka tersebut.
+
+Jika ada sales di rekap_sales yang tidak mencatat penjualan hari ini (WHEN NOT MATCHED BY SOURCE) dan total_omzet-nya masih 0, hapus barisnya.
+    
+
 MERGE INTO rekap_sales AS t
 USING (
       SELECT 
