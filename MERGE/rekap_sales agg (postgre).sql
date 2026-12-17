@@ -56,7 +56,7 @@ UPDATE SET
         ELSE t.level_bonus 
     END
 
-WHEN NOT MATCHED THEN
+WHEN NOT MATCHED BY TARGET THEN
     INSERT (
           sales_id,
           total_omzet, 
@@ -70,8 +70,11 @@ WHEN NOT MATCHED THEN
               THEN 'Platinum'
               ELSE 'Reguler'
           END 
-    );
+    )
+    
+WHEN NOT MATCHED BY SOURCE AND s.total_omzet = 0 THEN DELETE; -- VERSI > 17 
 
+-- VERSI < 17, query manual:
 DELETE FROM rekap_sales AS t
 WHERE t.total_omzet = 0
 AND NOT EXISTS (
